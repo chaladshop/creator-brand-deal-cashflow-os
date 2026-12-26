@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaladshop-brandcash"
+version = "1.0.0"
+description = "Zero-dependency CLI & ledger auditor for YouTube/TikTok creators: overdue brand deal invoices, contractual late fees (flat & compounding), usage-rights expiration alerts, and 90-day cashflow forecasting."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
+keywords = ["creator-economy", "brand-deals", "cashflow", "invoice", "late-fee", "usage-rights", "youtube", "tiktok", "ugc"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/creator-brand-deal-cashflow-os"
+Issues = "https://github.com/chaladshop/creator-brand-deal-cashflow-os/issues"
+
+[project.scripts]
+brandcash = "brandcash.cli:main"
+creator-brand-deal-cashflow-os = "brandcash.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

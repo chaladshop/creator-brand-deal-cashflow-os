@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unittest suite
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run CLI self-test and smoke checks
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m brandcash self-test
+          python -m brandcash audit examples/sample_brand_deals.csv --as-of 2026-12-26 --format table
+          python -m brandcash audit examples/sample_brand_deals.json --as-of 2026-12-26 --format json --out /tmp/audit.json
+          python -m brandcash audit examples/sample_brand_deals.csv --as-of 2026-12-26 --format md --out /tmp/audit.md
+          python -m brandcash audit examples/sample_brand_deals.csv --as-of 2026-12-26 --format csv --out /tmp/audit.csv
+          python -m brandcash rights examples/sample_brand_deals.csv --as-of 2026-12-26 --within-days 30
+          python -m brandcash forecast examples/sample_brand_deals.csv --as-of 2026-12-26 --format md
+          python -m brandcash late-fee --amount 7225 --due 2026-11-04 --as-of 2026-12-26 --mode compound_monthly --rate 0.05 --json
+          if python -m brandcash audit examples/sample_brand_deals.csv --as-of 2026-12-26 --fail-on-overdue; then
+            echo "ERROR: expected --fail-on-overdue to return non-zero exit code"
+            exit 1
+          fi
+          if python -m brandcash rights examples/sample_brand_deals.csv --as-of 2026-12-26 --fail-on-expired; then
+            echo "ERROR: expected --fail-on-expired to return non-zero exit code"
+            exit 1
+          fi
