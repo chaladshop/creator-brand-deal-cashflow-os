@@ -1,8 +1,8 @@
 # creator-brand-deal-cashflow-os (`brandcash`)
 
-[![creator-brand-deal-cashflow-os HD demo](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.gif)](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.mp4)
+[![creator-brand-deal-cashflow-os 33s narrated HD demo](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.gif)](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.mp4)
 
-> **[Watch the 1280×720 HD demo (MP4) ↗](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.mp4)** · **[Storefront](https://www.chaladshop.store)**
+> **[Watch the 33s Narrated 1280×720 HD Demo (MP4 with Audio) ↗](https://www.chaladshop.store/demos/media/demo-creator-brand-deal-cashflow-os.mp4)** · **[Cover Overview ↗](https://www.chaladshop.store/demos/media/cover-creator-brand-deal-cashflow-os.png)** · **[Storefront](https://www.chaladshop.store)**
 
 **Open-Core Brand Deal Cashflow, Invoice Late-Fee Calculator & Usage-Rights Expiration CLI for YouTube, TikTok & UGC Creators** — plus the **$39 Pro Creator Finance OS Pack** (5-sheet Excel/Google Sheets workbook with live formulas, Notion-ready import pack, `n8n` automated deadline reminders, and 5 escalation/renewal email templates).
 
